@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дневник · Макет</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:510px;padding:24px 18px;background:#f3f5fa;color:#17233d;font:16px system-ui}header,nav,summary,label,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}small,time{color:#586782;font-size:13px}h1{letter-spacing:-1px;margin:6px 0 20px}button{background:white;border:0;border-radius:16px;padding:13px 10px;flex:1;font:inherit;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#293e9c;color:white}article{background:linear-gradient(115deg,#26378c,#525ad1);color:white;margin:20px 0;padding:20px;border-radius:24px}h2{font-size:21px;margin:10px 0}details,label,.row{background:white;border-radius:18px;margin:9px 0;padding:17px 14px}summary{cursor:pointer;list-style:none}b{flex:1}em{font-style:normal;background:#dcf7ed;color:#106149;border-radius:10px;padding:6px 10px}p{line-height:1.5;margin-bottom:0}input{width:22px;height:22px;accent-color:#293e9c}input:checked+span{text-decoration:line-through;color:#64718b}label{justify-content:start}nav{margin:14px 0}nav button{font-size:14px}summary:after{content:'＋'}details[open] summary:after{content:'−'}
+</style>
+<header><small>МОЯ ШКОЛА　/　ДЕМО</small><small>Декабрь 2026</small></header><h1>Дневник</h1>
+<nav id="days"></nav><article id="hero"></article><nav id="tabs"></nav><main></main><small>Пример данных · Без подключения к Госуслугам</small>
+<script>
+const lessons=[['Алгебра','312','Решить № 214 и 215',5],['История','205','Прочитать § 12',4],['Русский язык','108','Выполнить упр. 83',5],['Физика','306','Повторить законы Ньютона',null],['Литература','110','Прочитать главу 3',5],['География','211','Отметить реки на карте',null]]
+let day=1,tab=0,done=new Set()
+function menu(id,items,current,change){
+const el=document.getElementById(id);el.replaceChildren()
+items.forEach((s,i)=>{const a=document.createElement('button');a.innerHTML=s;a.setAttribute('aria-pressed',i===current);a.onclick=()=>{change(i);render()};el.append(a)})}
+function render(){
+menu('days',['Пн','Вт','Ср','Чт','Пт'].map((s,i)=>s+'<br>'+(21+i)),day,i=>day=i)
+menu('tabs',['Уроки','Задания','Оценки'],tab,i=>tab=i)
+let list=Array.from({length:5},(_,i)=>lessons[(i+day+5)%6])
+function update(){document.querySelector('#hero').innerHTML=['Понедельник','Вторник','Среда','Четверг','Пятница'][day]+', '+(21+day)+' декабря<h2>5 уроков · до 13:15</h2>Выполнено заданий: '+list.filter((_,i)=>done.has(day*10+i)).length+' из 5'}
+update()
+document.querySelector('main').innerHTML=list.map(([name,room,task,mark],i)=>{
+let key=day*10+i,grade=mark&&day<=1?'<em>'+mark+'</em>':''
+if(tab===1)return '<label><input type="checkbox" '+(done.has(key)?'checked':'')+'><span><b>'+name+'</b><br>'+task+'</span></label>'
+if(tab===2)return grade?'<div class="row"><b>'+name+'</b>'+grade+'</div>':''
+return '<details><summary><time>'+['08:30','09:30','10:30','11:30','12:30'][i]+'</time><b>'+name+'</b>'+grade+'</summary><p>Кабинет '+room+'<br>'+task+'</p></details>'
+}).join('')||'<p>За этот день оценок пока нет.</p>'
+document.querySelectorAll('input').forEach((a,i)=>a.onchange=()=>{if(a.checked)done.add(day*10+i);else done.delete(day*10+i);update()})
+}render()
+</script></html>
