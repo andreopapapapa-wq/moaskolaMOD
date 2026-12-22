@@ -1,27 +1,125 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дневник · Макет</title>
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Моя школа · Демо</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:510px;padding:24px 18px;background:#f3f5fa;color:#17233d;font:16px system-ui}header,nav,summary,label,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}small,time{color:#586782;font-size:13px}h1{letter-spacing:-1px;margin:6px 0 20px}button{background:white;border:0;border-radius:16px;padding:13px 10px;flex:1;font:inherit;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#293e9c;color:white}article{background:linear-gradient(115deg,#26378c,#525ad1);color:white;margin:20px 0;padding:20px;border-radius:24px}h2{font-size:21px;margin:10px 0}details,label,.row{background:white;border-radius:18px;margin:9px 0;padding:17px 14px}summary{cursor:pointer;list-style:none}b{flex:1}em{font-style:normal;background:#dcf7ed;color:#106149;border-radius:10px;padding:6px 10px}p{line-height:1.5;margin-bottom:0}input{width:22px;height:22px;accent-color:#293e9c}input:checked+span{text-decoration:line-through;color:#64718b}label{justify-content:start}nav{margin:14px 0}nav button{font-size:14px}summary:after{content:'＋'}details[open] summary:after{content:'−'}
+*{box-sizing:border-box}
+body{margin:auto;max-width:560px;background:#090909;color:#fafafa;font:15px Arial,sans-serif;padding:24px 16px 128px;font-variant-numeric:tabular-nums}
+button{color:inherit;background:none;border:none;font:inherit;cursor:pointer;padding:0;transition:transform .18s,background .25s,color .25s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:2px solid #999;outline-offset:3px}
+header,nav,section,.line,.row,summary,.left{display:flex;align-items:center;justify-content:space-between;gap:10px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{font-weight:bold;font-size:17px}
+header small{border:1px solid #444;border-radius:20px;padding:6px 10px;font-size:10px;letter-spacing:1px}
+small,time{color:#aaa;font-size:13px}
+h1{font-size:clamp(29px,8.5vw,40px);letter-spacing:-1.6px;margin:27px 0 18px}
+section{gap:7px}
+section button{flex:1;background:#191919;border-radius:20px;padding:12px 0;font-size:13px;color:#bbb}
+section b{display:block;font-size:19px;margin-top:8px;color:white}
+[aria-pressed=true]{background:white;color:black}
+[aria-pressed=true] b{color:black}
+article{isolation:isolate;position:relative;overflow:hidden;background:#f6f6f6;color:#111;border-radius:26px;margin:18px 0 24px;padding:21px}
+article small{color:#444;font-weight:bold}
+strong{display:block;font-size:32px;letter-spacing:-1.5px;margin:9px 0}
+#art{position:absolute;width:47%;height:130%;right:-6%;top:-15%;z-index:-1;stroke-width:.85;animation:rotate 40s linear infinite}
+h2{font-size:19px;letter-spacing:-.6px;margin:0}
+.line{margin-bottom:14px}
+details,.row{background:#181818;border:1px solid #282828;border-radius:21px;margin:9px 0;animation:enter .38s backwards;animation-delay:calc(var(--i)*45ms)}
+summary,.row{padding:16px 14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+time{line-height:1.55;text-align:center;font-size:12px}
+time b{color:white;font-size:14px}
+.copy{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}
+.copy b{font-size:16px;letter-spacing:-.3px}
+.copy small{display:block;margin-top:3px}
+summary .copy{padding-left:12px;border-left:1px solid #393939}
+summary svg{transition:transform .3s;color:#bbb}
+details[open] summary svg{transform:rotate(180deg)}
+.panel{padding:0 16px 16px;animation:enter .3s}
+p{color:#ddd;line-height:1.55;margin:9px 0 16px}
+.check{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;background:white;color:black;padding:12px;width:100%;font-weight:bold}
+.check[aria-pressed=true]{background:#333;color:#ddd}
+.check svg{animation:pop .35s}
+.row .check{width:45px;height:45px;flex:none}
+.finished .copy{text-decoration:line-through;color:#aaa}
+.grade{background:white;color:black;font-size:22px;border-radius:15px;padding:10px 15px}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(528px,94%);background:#222e;backdrop-filter:blur(20px);padding:6px;border:1px solid #444;border-radius:30px;box-shadow:0 8px 36px black;gap:2px}
+nav button{flex:1;display:grid;justify-items:center;gap:5px;border-radius:24px;font-size:12px;padding:10px 0}
+nav [aria-pressed=true] svg{animation:pop .36s}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{50%{transform:scale(1.23)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<header><small>МОЯ ШКОЛА　/　ДЕМО</small><small>Декабрь 2026</small></header><h1>Дневник</h1>
-<nav id="days"></nav><article id="hero"></article><nav id="tabs"></nav><main></main><small>Пример данных · Без подключения к Госуслугам</small>
+<header><div class="left"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></svg>Моя школа</div><small>ДЕМО</small></header>
+<h1></h1><section aria-label="Дни недели"></section>
+<article><svg id="art" viewBox="-90 -90 180 180" aria-hidden="true"></svg><div id="stats"></div></article>
+<div class="line"><h2></h2><small id="date"></small></div>
+<main></main><nav aria-label="Разделы"></nav>
 <script>
-const lessons=[['Алгебра','312','Решить № 214 и 215',5],['История','205','Прочитать § 12',4],['Русский язык','108','Выполнить упр. 83',5],['Физика','306','Повторить законы Ньютона',null],['Литература','110','Прочитать главу 3',5],['География','211','Отметить реки на карте',null]]
+const $=q=>document.querySelector(q)
+const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+$('#art').innerHTML=Array.from({length:34},(_,i)=>'<ellipse rx="39" ry="78" transform="rotate('+i*5.3+') translate(12 0)"/>').join('')
+const subjects=[
+ ['Алгебра','312','Решить № 214 и 215. Проверить ответы подстановкой.',5],
+ ['История','205','Прочитать § 12 и составить план пересказа.',4],
+ ['Русский язык','108','Выполнить упражнение 83. Подчеркнуть грамматические основы.',5],
+ ['Физика','306','Повторить законы Ньютона и привести по одному примеру.',0],
+ ['Литература','110','Прочитать главу 3 и выписать две цитаты.',5],
+ ['География','211','Отметить реки на контурной карте.',0]]
+const titles=['Расписание','Задания','Оценки'],days=['Пн','Вт','Ср','Чт','Пт']
+const paths=['M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15h3','M4 4h16v16H4zM8 12l3 3 6-7','M4 20v-6m8 6V4m8 16V9']
 let day=1,tab=0,done=new Set()
-function menu(id,items,current,change){
-const el=document.getElementById(id);el.replaceChildren()
-items.forEach((s,i)=>{const a=document.createElement('button');a.innerHTML=s;a.setAttribute('aria-pressed',i===current);a.onclick=()=>{change(i);render()};el.append(a)})}
+function menu(q,labels,active,select){
+ $(q).replaceChildren(...labels.map((label,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML=label
+ b.setAttribute('aria-pressed',active===i)
+ b.onclick=()=>{if(i===active)return;select(i);render();$(q).children[i].focus({preventScroll:true});window.scrollTo(0,0)}
+ return b
+ }))
+}
+function lessons(){return Array.from({length:5},(_,i)=>subjects[(i+day+5)%6])}
+function stats(){
+ const marks=lessons().map(s=>s[3]).filter(m=>m&&day<2)
+ const count=lessons().filter((s,i)=>done.has(day*10+i)).length
+ const avg=marks.length?(marks.reduce((a,b)=>a+b)/marks.length).toFixed(2).replace('.',','):'—'
+ $('#stats').innerHTML=['<small>Учебный день</small><strong>5 уроков</strong>08:30 — 13:15','<small>Выполнено</small><strong>'+count+' из 5</strong>'+(count===5?'Всё готово!':'Осталось: '+(5-count)),'<small>Средний балл</small><strong>'+avg+'</strong>Оценок: '+marks.length][tab]
+}
 function render(){
-menu('days',['Пн','Вт','Ср','Чт','Пт'].map((s,i)=>s+'<br>'+(21+i)),day,i=>day=i)
-menu('tabs',['Уроки','Задания','Оценки'],tab,i=>tab=i)
-let list=Array.from({length:5},(_,i)=>lessons[(i+day+5)%6])
-function update(){document.querySelector('#hero').innerHTML=['Понедельник','Вторник','Среда','Четверг','Пятница'][day]+', '+(21+day)+' декабря<h2>5 уроков · до 13:15</h2>Выполнено заданий: '+list.filter((_,i)=>done.has(day*10+i)).length+' из 5'}
-update()
-document.querySelector('main').innerHTML=list.map(([name,room,task,mark],i)=>{
-let key=day*10+i,grade=mark&&day<=1?'<em>'+mark+'</em>':''
-if(tab===1)return '<label><input type="checkbox" '+(done.has(key)?'checked':'')+'><span><b>'+name+'</b><br>'+task+'</span></label>'
-if(tab===2)return grade?'<div class="row"><b>'+name+'</b>'+grade+'</div>':''
-return '<details><summary><time>'+['08:30','09:30','10:30','11:30','12:30'][i]+'</time><b>'+name+'</b>'+grade+'</summary><p>Кабинет '+room+'<br>'+task+'</p></details>'
-}).join('')||'<p>За этот день оценок пока нет.</p>'
-document.querySelectorAll('input').forEach((a,i)=>a.onchange=()=>{if(a.checked)done.add(day*10+i);else done.delete(day*10+i);update()})
-}render()
+ $('h1').textContent=titles[tab]
+ menu('section',days.map((d,i)=>d+'<b>'+(21+i)+'</b>'),day,i=>day=i)
+ menu('nav',titles.map((s,i)=>icon(paths[i])+s),tab,i=>tab=i)
+ $('h2').textContent=['Уроки','Домашняя работа','За день'][tab]
+ $('#date').textContent=(21+day)+' декабря 2026'
+ stats()
+ const main=$('main')
+ main.replaceChildren()
+ lessons().forEach(([name,room,task,mark],i)=>{
+ if(tab===2&&(!mark||day>1))return
+ const item=document.createElement(tab?'div':'details')
+ item.style.setProperty('--i',i)
+ const copy='<div class="copy"><b>'+name+'</b><small>'+(tab===1?task:'Кабинет '+room)+'</small></div>'
+ if(tab){item.className='row';item.innerHTML=copy+(tab===2?'<b class="grade">'+mark+'</b>':'')}
+ else item.innerHTML='<summary><time><b>'+String(8+i).padStart(2,'0')+':30</b><br>'+String(9+i).padStart(2,'0')+':15</time>'+copy+icon('M6 9l6 6 6-6')+'</summary><div class="panel"><small>Домашнее задание</small><p>'+task+'</p></div>'
+ if(tab!==2){
+ const key=day*10+i,b=document.createElement('button')
+ b.className='check'
+ b.setAttribute('aria-label','Выполнено · '+name)
+ function paint(){
+ const checked=done.has(key)
+ b.setAttribute('aria-pressed',checked)
+ b.innerHTML=icon(checked?'M4 12l5 5L20 6':'M4 4h16v16H4z')+(tab?'':checked?'Выполнено':'Отметить выполненным')
+ item.classList.toggle('finished',tab===1&&checked)
+ }
+ b.onclick=()=>{if(done.has(key))done.delete(key);else done.add(key);paint();stats()}
+ paint()
+ ;(tab?item:item.querySelector('.panel')).append(b)
+ }
+ main.append(item)
+ })
+ if(!main.children.length)main.innerHTML='<p>За этот день оценок пока нет.</p>'
+}
+render()
 </script></html>
