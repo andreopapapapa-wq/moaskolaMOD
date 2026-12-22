@@ -1,0 +1,42 @@
+name: Mono APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'index.html', '.github/workflows/android.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build and verify offline demo
+        run: |
+          set -eu
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          jar="$ANDROID_HOME/platforms/android-35/android.jar"
+          mkdir assets classes
+          cp index.html assets/
+          javac --release 8 -cp "$jar" -d classes android/MainActivity.java
+          d8 --lib "$jar" --min-api 28 --output . classes/dev/moaskola/mono/*.class
+          aapt2 link -I "$jar" --manifest android/AndroidManifest.xml -A assets -o raw.apk
+          zip -q raw.apk classes.dex
+          zipalign -f 4 raw.apk aligned.apk
+          keytool -genkeypair -keystore "$RUNNER_TEMP/demo.jks" -storepass android -keypass android -alias demo -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Mono Demo"
+          apksigner sign --ks "$RUNNER_TEMP/demo.jks" --ks-pass pass:android --out Mono.apk aligned.apk
+          apksigner verify --verbose Mono.apk
+          unzip -p Mono.apk assets/index.html | cmp - index.html
+          sha256sum Mono.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mono
+          path: Mono.apk
+          if-no-files-found: error
